@@ -24,6 +24,30 @@
           "value": "该上界衡量第二个生成元移至下一个与第一个生成元互素的整数时，最大不可表示整数在这一步中能增长多少。"
         }
       },
+      "review": {
+        "boundary_cases": "The generator lower cutoff is inclusive. Either coefficient can vanish when primitive, the successor is strictly above b, and the quotient bound permits equality.",
+        "correspondence": {
+          "conclusion": "The ratio of g at the advanced second generator to g at the original pair is at most five. The registered proposition takes the direction of the conjecture.",
+          "correspondence": "Each frozen source clause has a literal README excerpt and a literal Lean fragment. The represented set, maximum, successor and quotient preserve the exact paper definitions and variable roles.",
+          "definitions": "The Lean definitions use nonnegative coprime integer coefficients, the greatest element in the integer complement with positive infinity as fallback, and the least integer above b coprime to a.",
+          "hypotheses": "The source and Lean both require a and b to be integers at least three, with gcd(a,b) equal to one. Both orders of a and b belong to the quantified domain.",
+          "reviewer": "site-review-NA7DGkxUQD1b2_8fu_bQ0XKv_uUqkOfOYyA81yc9xvA",
+          "scope": "The target is the unrestricted Conjecture 7.3. The lower bound of Conjecture 7.2 and the ordered data window of Figure 6 address separate questions.",
+          "source_statement": "Jaffe, arXiv:2610.17267v1, §7 Conjecture 7.3, printed and PDF p.18. The paper defines g in §3, pp.5–6, and proves finiteness in Theorem 4.3."
+        },
+        "dependencies": "The target imports Mathlib. Theorem 4.3 of the paper supplies mathematical context for finiteness. The pinned TrureTuring result is used only in the separately prepared disproof file.",
+        "domains": "The generators, coefficients, represented values, missing values, and successors are all integers. EReal implements the infinity convention for g and embeds its finite values.",
+        "evidence": {
+          "audit_sha256": "d9de085efef2cc6411b82fdbb92aeb5208d1cf9b2900a50e133346cf32231516",
+          "owner_pull_request": 1,
+          "proposal_sha256": "07d872c60b1aa3cb5ff29de84a244d83a0673d7f803819b278d1033ef9d67db8"
+        },
+        "nonvacuity": "Both (3,4) and (4,3) are admissible. The successor exists, and the positive-coprime finiteness theorem together with the missing integer 1 ensures a finite positive denominator.",
+        "preparer": "site-publication-6a5b3ebd7d07a625a48a9a556f72f60c46cdfe4a",
+        "reviewer": "site-review-NA7DGkxUQD1b2_8fu_bQ0XKv_uUqkOfOYyA81yc9xvA",
+        "source_sha256": "78cafd7caa87cb341357111fe9a70814e1ddb3c872c53cad0e82ed1a4ce141b7",
+        "target_digest": "eb9503204c859d91a790a6bf7c546bb3e934e779e831c8a8e10c32b35fb10df5"
+      },
       "source": {
         "authors": [
           "Grace Natalie Jaffe"
@@ -34,7 +58,7 @@
         "revision": "6a5b3ebd7d07a625a48a9a556f72f60c46cdfe4a",
         "sha256": "78cafd7caa87cb341357111fe9a70814e1ddb3c872c53cad0e82ed1a4ce141b7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "eb9503204c859d91a790a6bf7c546bb3e934e779e831c8a8e10c32b35fb10df5"
     }
   }
