@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both cutoffs include 3. Equal generators at or above 3 fail coprimality. Both strict orders occur among admissible pairs.",
+      "clause": "generator-domain",
+      "conclusion": "Every admissible pair is subject to the successor quotient bound. The universal quantifier also applies when the first generator exceeds the second.",
+      "definitions": "NatAbs.Coprime means the positive generators have greatest common divisor one, since their absolute values agree with the generators.",
+      "dependencies": "The domain uses the integer type and Mathlib coprimality of natural absolute values. No lemma about the ratio occurs in any premise.",
+      "hypotheses": "The three premises in the target are 3 ≤ a, 3 ≤ b, and a.natAbs.Coprime b.natAbs. The frozen assumptions explicitly allow either ordering.",
+      "nonvacuity": "The pairs (3, 4) and (4, 3) each meet all three assumptions and demonstrate that the quantifier has instances in both orders.",
+      "quantifiers": "The single outer forall ranges independently over every pair of integers a and b. The three implications take the three source hypotheses.",
+      "scope_and_credit": "The domain is Jaffe’s Conjecture 7.3 at p.18 lines 6–7. The ordered window next to Figure 6 pertains to another question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either coefficient may be zero. The axis pairs (0, 1) and (1, 0) are primitive, and (0, 0) fails coprimality.",
+      "clause": "primitive-representation",
+      "conclusion": "The complement is taken in all integers through Set ℤ. It contains exactly the integers with no nonnegative coprime coefficient representation.",
+      "definitions": "The two coefficients multiply a and b respectively, their sum must equal n, and coprimality is applied to their natural absolute values.",
+      "dependencies": "The representation predicate uses integer arithmetic and Mathlib Nat.Coprime. The proof of its agreement with the paper’s set in Theorem 2.1 need not be imported.",
+      "hypotheses": "Both coefficients must be nonnegative and have gcd one. Coefficient coprimality is independent of the outer coprimality assumption on the generators.",
+      "nonvacuity": "For (a, b) = (3, 4), the represented set contains 3 from the pair (1, 0), and the integer 1 belongs to its complement.",
+      "quantifiers": "For each integer n, Represented asserts existence of two integer coefficients. Membership in missing is the negation of that existence.",
+      "scope_and_credit": "Jaffe defines this representation in §3 and relates it to the Stern sequence in Theorem 2.1. The target formalizes the §3 definition directly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the conjecture domain, 1 is missing and the tail in Theorem 4.3 bounds the complement above. This leaves a positive finite maximum for each of the two pairs.",
+      "clause": "greatest-missing",
+      "conclusion": "The definition returns the actual greatest missing integer whenever it exists. If no greatest element exists, the definition returns positive infinity.",
+      "definitions": "IsGreatest requires membership and an upper bound in the set. The chosen integer is cast through the reals to EReal. The other branch is the top element.",
+      "dependencies": "Theorem 4.3 justifies finiteness for interpreting the source quotient. The frozen definition also handles the paper’s infinity convention by itself.",
+      "hypotheses": "Both pairs used by the quotient have positive coprime generators. The successor satisfies the same lower cutoff and is coprime to a.",
+      "nonvacuity": "For example the complement for (3, 4) contains 1, and the cited positive-coprime finiteness theorem applies to that pair.",
+      "quantifiers": "For each integer pair the branch tests existence of an integer m that is greatest in missing, which quantifies over the whole integer complement.",
+      "scope_and_credit": "The greatest missing integer, the full integer complement, and the infinity convention are Jaffe’s §3 definitions on pp.5–6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integer b is excluded even though it is coprime to a. Every candidate is at least b+1, and the least qualifies only if it passes coprimality.",
+      "clause": "least-coprime-successor",
+      "conclusion": "The first input stays fixed while the second moves to precisely the least integer strictly above b satisfying the coprimality test.",
+      "definitions": "The set comprehension imposes the strict inequality b < c and natural-absolute-value coprimality with the fixed first argument a.",
+      "dependencies": "The conditionally complete integer order gives the infimum of the nonempty set bounded below by b+1. Symmetry of gcd reconciles gcd(c,a) with the Lean expression.",
+      "hypotheses": "The branch of interest has a ≥ 3 and a coprime to b. The integer a+b exceeds b, and adding a to b preserves coprimality with a.",
+      "nonvacuity": "For the admissible pair (3, 4), the next integer 5 is coprime to 3, so the least candidate is attained.",
+      "quantifiers": "For each pair a and b, sInf is over integers c. On the conjecture domain this set has a least element and the infimum denotes that element.",
+      "scope_and_credit": "The oriented successor is defined in Jaffe’s Conjecture 7.3. Symmetry of the represented set leaves the second-argument successor oriented.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both maxima are finite by Theorem 4.3 and at least 1 because 1 is missing. Division of the embedded finite values with positive denominator has the ordinary quotient meaning.",
+      "clause": "quotient-bound",
+      "conclusion": "The displayed ratio is bounded above by 5, with equality allowed. The Lean proposition has that positive direction and the cited theorem proves its negation.",
+      "definitions": "The numerator applies sourceG to a and successor a b. The denominator applies sourceG to the original a and b.",
+      "dependencies": "The target uses only Mathlib. The fixed result at lines 448–466 is an independent reference for the negation, and the quotient expression is the same after unfolding.",
+      "hypotheses": "Each input to sourceG has coprime generators at least 3. Finiteness and denominator positivity follow on this domain and add no premise to the target.",
+      "nonvacuity": "The hypothesis domain includes (3, 4). The paper’s finiteness theorem and the missing integer 1 ensure the quotient is defined there and for every admissible pair.",
+      "quantifiers": "Conjecture 7.3 and wishpool_target_prop both require the inequality for every pair satisfying the source hypotheses.",
+      "scope_and_credit": "Grace Natalie Jaffe posed the bound as Conjecture 7.3. TrureTuring’s separately credited fixed declaration is presented as a refutation of the full claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "07d872c60b1aa3cb5ff29de84a244d83a0673d7f803819b278d1033ef9d67db8",
+  "repository": "lean4human/L4H-20261210-082951-CCE9-jaffe-primitive-frobenius-successor-ratio",
+  "reviewer_operation": "site-review-NA7DGkxUQD1b2_8fu_bQ0XKv_uUqkOfOYyA81yc9xvA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English statement and assumptions and both portal translations contain every part of Jaffe’s Conjecture 7.3 and its §3 definitions. The five matched clauses cover the universal coprime integer domain, primitive representations including allowable zero coefficients, the greatest missing integer with positive infinity fallback, the least strictly larger coprime successor, and the inclusive successor-to-original quotient bound of five. The Lean proposition takes the source direction and the pinned upstream declaration addresses its full negation. Jaffe’s p.18 text leaves the conjecture for future work and gives a separate number to the lower-bound conjecture.",
+  "source_digest": "78cafd7caa87cb341357111fe9a70814e1ddb3c872c53cad0e82ed1a4ce141b7",
+  "target_id": "proposition"
+}

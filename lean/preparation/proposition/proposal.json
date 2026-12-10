@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For coprime integers $a,b\\ge 3$",
+      "id": "generator-domain",
+      "lean_fragment": "  ∀ a b : ℤ, 3 ≤ a → 3 ≤ b → a.natAbs.Coprime b.natAbs →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\{ax+by:x,y\\in\\mathbb{Z}_{\\ge 0},\\ \\gcd(x,y)=1\\}$",
+      "id": "primitive-representation",
+      "lean_fragment": "def JaffePrimitiveFrobenius.Represented (a b n : ℤ) : Prop :=\n  ∃ x y : ℤ, 0 ≤ x ∧ 0 ≤ y ∧ x.natAbs.Coprime y.natAbs ∧ a * x + b * y = n\n\ndef JaffePrimitiveFrobenius.missing (a b : ℤ) : Set ℤ :=\n  {n | ¬ JaffePrimitiveFrobenius.Represented a b n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $g(a,b)$ be the greatest integer outside $\\{ax+by:x,y\\in\\mathbb{Z}_{\\ge 0},\\ \\gcd(x,y)=1\\}$, with $g(a,b)=+\\infty$ if there is no greatest such integer.",
+      "id": "greatest-missing",
+      "lean_fragment": "noncomputable def JaffePrimitiveFrobenius.sourceG (a b : ℤ) : EReal :=\n  by\n    classical\n    exact if h : ∃ m, IsGreatest (JaffePrimitiveFrobenius.missing a b) m then\n      (((h.choose : ℤ) : ℝ) : EReal)\n    else ⊤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $c(a,b)$ be the least integer $c>b$ such that $\\gcd(c,a)=1$.",
+      "id": "least-coprime-successor",
+      "lean_fragment": "noncomputable def JaffePrimitiveFrobenius.successor (a b : ℤ) : ℤ :=\n  sInf {c : ℤ | b < c ∧ a.natAbs.Coprime c.natAbs}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every such pair $(a,b)$,\n\n$$\\frac{g(a,c(a,b))}{g(a,b)}\\le 5.$$",
+      "id": "quotient-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ a b : ℤ, 3 ≤ a → 3 ≤ b → a.natAbs.Coprime b.natAbs →\n    JaffePrimitiveFrobenius.sourceG a (JaffePrimitiveFrobenius.successor a b) /\n      JaffePrimitiveFrobenius.sourceG a b ≤ 5",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6a5b3ebd7d07a625a48a9a556f72f60c46cdfe4a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target models primitive representation and the least coprime successor over integers and formalizes the universal upper bound with both orders of the generators included.",
+      "credit": "Grace Natalie Jaffe posed Conjecture 7.3 in arXiv:2610.17267v1. The fixed TrureTuring declaration result supplies a separately credited formal refutation.",
+      "motivation": "The question asks whether advancing the second generator to its next coprime value can increase the primitive Frobenius number by a factor greater than five.",
+      "statement": "For coprime integers $a,b\\ge 3$, let $g(a,b)$ be the greatest integer outside $\\{ax+by:x,y\\in\\mathbb{Z}_{\\ge 0},\\ \\gcd(x,y)=1\\}$, with $g(a,b)=+\\infty$ if there is no greatest such integer. Let $c(a,b)$ be the least integer $c>b$ such that $\\gcd(c,a)=1$. The conjecture asserts that for every such pair $(a,b)$,\n\n$$\\frac{g(a,c(a,b))}{g(a,b)}\\le 5.$$",
+      "title": "Jaffe’s Conjecture 7.3 on the primitive Frobenius successor ratio"
+    },
+    "zh": {
+      "contribution": "Lean 在整数上定义本原表示、最大不可表示整数和最小互素后继，并按原文形式化对两种生成元次序均适用的五倍上界。",
+      "credit": "Grace Natalie Jaffe 在 arXiv:2610.17267v1 第 7.3 条提出猜想。固定版本的 TrureTuring 声明 result 提供了另外署名的形式化否证。",
+      "motivation": "把第二个生成元移到下一个与第一个生成元互素的整数时，猜想询问本原弗罗贝尼乌斯数是否始终不超过原值的五倍。",
+      "statement": "设 $a,b\\ge 3$ 是互素整数。令 $g(a,b)$ 为集合 $\\{ax+by:x,y\\in\\mathbb{Z}_{\\ge 0},\\ \\gcd(x,y)=1\\}$ 之外的最大整数。若不存在这样的最大整数，则规定 $g(a,b)=+\\infty$。令 $c(a,b)$ 为满足 $c>b$ 且 $\\gcd(c,a)=1$ 的最小整数 $c$。猜想断言，对每一对这样的 $(a,b)$ 都有\n\n$$\\frac{g(a,c(a,b))}{g(a,b)}\\le 5.$$",
+      "title": "本原弗罗贝尼乌斯数的互素后继比值（Jaffe 猜想 7.3）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-082951-CCE9-jaffe-primitive-frobenius-successor-ratio",
+  "review_scope": {
+    "boundary_cases": "The generator lower cutoff is inclusive. Either coefficient can vanish when primitive, the successor is strictly above b, and the quotient bound permits equality.",
+    "correspondence": {
+      "conclusion": "The ratio of g at the advanced second generator to g at the original pair is at most five. The registered proposition takes the direction of the conjecture.",
+      "correspondence": "Each frozen source clause has a literal README excerpt and a literal Lean fragment. The represented set, maximum, successor and quotient preserve the exact paper definitions and variable roles.",
+      "definitions": "The Lean definitions use nonnegative coprime integer coefficients, the greatest element in the integer complement with positive infinity as fallback, and the least integer above b coprime to a.",
+      "hypotheses": "The source and Lean both require a and b to be integers at least three, with gcd(a,b) equal to one. Both orders of a and b belong to the quantified domain.",
+      "reviewer": "site-review-NA7DGkxUQD1b2_8fu_bQ0XKv_uUqkOfOYyA81yc9xvA",
+      "scope": "The target is the unrestricted Conjecture 7.3. The lower bound of Conjecture 7.2 and the ordered data window of Figure 6 address separate questions.",
+      "source_statement": "Jaffe, arXiv:2610.17267v1, §7 Conjecture 7.3, printed and PDF p.18. The paper defines g in §3, pp.5–6, and proves finiteness in Theorem 4.3."
+    },
+    "dependencies": "The target imports Mathlib. Theorem 4.3 of the paper supplies mathematical context for finiteness. The pinned TrureTuring result is used only in the separately prepared disproof file.",
+    "domains": "The generators, coefficients, represented values, missing values, and successors are all integers. EReal implements the infinity convention for g and embeds its finite values.",
+    "nonvacuity": "Both (3,4) and (4,3) are admissible. The successor exists, and the positive-coprime finiteness theorem together with the missing integer 1 ensures a finite positive denominator.",
+    "preparer": "site-publication-6a5b3ebd7d07a625a48a9a556f72f60c46cdfe4a",
+    "reviewer": "site-review-NA7DGkxUQD1b2_8fu_bQ0XKv_uUqkOfOYyA81yc9xvA",
+    "source_sha256": "78cafd7caa87cb341357111fe9a70814e1ddb3c872c53cad0e82ed1a4ce141b7",
+    "target_digest": "eb9503204c859d91a790a6bf7c546bb3e934e779e831c8a8e10c32b35fb10df5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Grace Natalie Jaffe"
+    ],
+    "locator": "§7, Conjecture 7.3, printed and PDF p. 18. The definition of g(a,b) is in §3, pp. 5–6.",
+    "path": "README.md",
+    "prior_credit": "Grace Natalie Jaffe states Conjecture 7.3 in the cited version. TrureTuring refutes its full quantified statement in D5.S3.ArithUnits.JaffeSuccessorRatioRefutation.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "6a5b3ebd7d07a625a48a9a556f72f60c46cdfe4a",
+    "sha256": "78cafd7caa87cb341357111fe9a70814e1ddb3c872c53cad0e82ed1a4ce141b7"
+  },
+  "source_digest": "78cafd7caa87cb341357111fe9a70814e1ddb3c872c53cad0e82ed1a4ce141b7",
+  "sources": {
+    "README.md": {
+      "sha256": "78cafd7caa87cb341357111fe9a70814e1ddb3c872c53cad0e82ed1a4ce141b7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Definitions adapted from TrureTuring at 1161e97e2525bf5f234321685d4420c8c52f30a4.\n\n/-- An integer represented using coprime nonnegative coefficients. -/\ndef JaffePrimitiveFrobenius.Represented (a b n : ℤ) : Prop :=\n  ∃ x y : ℤ, 0 ≤ x ∧ 0 ≤ y ∧ x.natAbs.Coprime y.natAbs ∧ a * x + b * y = n\n\ndef JaffePrimitiveFrobenius.missing (a b : ℤ) : Set ℤ :=\n  {n | ¬ JaffePrimitiveFrobenius.Represented a b n}\n\n/-- The greatest missing integer, or positive infinity if no greatest one exists. -/\nnoncomputable def JaffePrimitiveFrobenius.sourceG (a b : ℤ) : EReal :=\n  by\n    classical\n    exact if h : ∃ m, IsGreatest (JaffePrimitiveFrobenius.missing a b) m then\n      (((h.choose : ℤ) : ℝ) : EReal)\n    else ⊤\n\n/-- The least integer above b that is coprime to a. -/\nnoncomputable def JaffePrimitiveFrobenius.successor (a b : ℤ) : ℤ :=\n  sInf {c : ℤ | b < c ∧ a.natAbs.Coprime c.natAbs}\n\n/-- Jaffe's Conjecture 7.3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a b : ℤ, 3 ≤ a → 3 ≤ b → a.natAbs.Coprime b.natAbs →\n    JaffePrimitiveFrobenius.sourceG a (JaffePrimitiveFrobenius.successor a b) /\n      JaffePrimitiveFrobenius.sourceG a b ≤ 5\n",
+    "state": "preparing",
+    "target_digest": "eb9503204c859d91a790a6bf7c546bb3e934e779e831c8a8e10c32b35fb10df5"
+  },
+  "target_id": "proposition"
+}
