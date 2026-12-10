@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-082951-CCE9-jaffe-primitive-frobenius-successor-ratio",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For coprime integers $a,b\\ge 3$, let $g(a,b)$ be the greatest integer outside $\\{ax+by:x,y\\in\\mathbb{Z}_{\\ge 0},\\ \\gcd(x,y)=1\\}$, with $g(a,b)=+\\infty$ if there is no greatest such integer. Let $c(a,b)$ be the least integer $c>b$ such that $\\gcd(c,a)=1$. The conjecture asserts that for every such pair $(a,b)$,\n\n$$\\frac{g(a,c(a,b))}{g(a,b)}\\le 5.$$",
+          "title": "Jaffe’s Conjecture 7.3 on the primitive Frobenius successor ratio",
+          "value": "The bound asks how much the greatest missing integer can grow in one step when the second generator advances to the next integer coprime to the first."
+        },
+        "zh": {
+          "statement": "设 $a,b\\ge 3$ 是互素整数。令 $g(a,b)$ 为集合 $\\{ax+by:x,y\\in\\mathbb{Z}_{\\ge 0},\\ \\gcd(x,y)=1\\}$ 之外的最大整数。若不存在这样的最大整数，则规定 $g(a,b)=+\\infty$。令 $c(a,b)$ 为满足 $c>b$ 且 $\\gcd(c,a)=1$ 的最小整数 $c$。猜想断言，对每一对这样的 $(a,b)$ 都有\n\n$$\\frac{g(a,c(a,b))}{g(a,b)}\\le 5.$$",
+          "title": "本原弗罗贝尼乌斯数的互素后继比值（Jaffe 猜想 7.3）",
+          "value": "该上界衡量第二个生成元移至下一个与第一个生成元互素的整数时，最大不可表示整数在这一步中能增长多少。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Grace Natalie Jaffe"
+        ],
+        "locator": "§7, Conjecture 7.3, printed and PDF p. 18. The definition of g(a,b) is in §3, pp. 5–6.",
+        "path": "README.md",
+        "prior_credit": "Grace Natalie Jaffe states Conjecture 7.3 in the cited version. TrureTuring refutes its full quantified statement in D5.S3.ArithUnits.JaffeSuccessorRatioRefutation.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "6a5b3ebd7d07a625a48a9a556f72f60c46cdfe4a",
+        "sha256": "78cafd7caa87cb341357111fe9a70814e1ddb3c872c53cad0e82ed1a4ce141b7"
+      },
+      "state": "preparing",
+      "target_digest": "eb9503204c859d91a790a6bf7c546bb3e934e779e831c8a8e10c32b35fb10df5"
+    }
+  }
 }
